@@ -1,0 +1,165 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { CatalogHeader } from '@/features/catalog/components/CatalogHeader'
+import { CatalogToolbar } from '@/features/catalog/components/CatalogToolbar'
+import { ProductCard } from '@/features/catalog/components/ProductCard'
+import {
+  filterProducts,
+  type CatalogSort,
+} from '@/features/catalog/model/filter-products'
+import { useProducts } from '@/features/catalog/model/use-products'
+import { useAuth } from '@/features/auth/model/use-auth'
+import { ApiError } from '@/shared/api/api-error'
+import { Button } from '@/shared/ui/Button/Button'
+import { BrandMarkIcon, PackageIcon } from '@/shared/ui/icons'
+import styles from './CatalogPage.module.css'
+
+const skeletonItems = Array.from({ length: 8 }, (_, index) => index)
+
+export function CatalogPage() {
+  const { t } = useTranslation()
+  const { signOut, user } = useAuth()
+  const productsQuery = useProducts()
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState<CatalogSort>('name')
+  const products = useMemo(
+    () => filterProducts(productsQuery.data ?? [], search, sort),
+    [productsQuery.data, search, sort],
+  )
+  const activeProductCount = useMemo(
+    () => productsQuery.data?.filter((product) => product.active).length ?? 0,
+    [productsQuery.data],
+  )
+
+  useEffect(() => {
+    document.title = `${t('common.brand')} | ${t('catalog.eyebrow')}`
+  }, [t])
+
+  const userName = user?.fullName ?? t('catalog.accountFallback')
+  const forbidden =
+    productsQuery.error instanceof ApiError &&
+    productsQuery.error.status === 403
+
+  return (
+    <div className={styles.page}>
+      <CatalogHeader userName={userName} onSignOut={signOut} />
+
+      <main className={styles.main}>
+        <section className={styles.hero}>
+          <div>
+            <p className={styles.eyebrow}>{t('catalog.eyebrow')}</p>
+            <h1>{t('catalog.title')}</h1>
+            <p className={styles.subtitle}>{t('catalog.subtitle')}</p>
+          </div>
+          <div className={styles.heroMark} aria-hidden="true">
+            <BrandMarkIcon />
+          </div>
+        </section>
+
+        {!productsQuery.isPending && !productsQuery.isError && (
+          <CatalogToolbar
+            search={search}
+            sort={sort}
+            resultCount={products.length}
+            onSearchChange={setSearch}
+            onSortChange={setSort}
+          />
+        )}
+
+        {productsQuery.isPending && (
+          <section aria-label={t('catalog.loading')}>
+            <p className="sr-only" aria-live="polite">
+              {t('catalog.loading')}
+            </p>
+            <div className={styles.grid}>
+              {skeletonItems.map((item) => (
+                <div className={styles.skeleton} key={item} aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {productsQuery.isError && (
+          <section className={styles.statusPanel}>
+            <PackageIcon />
+            <h2>
+              {forbidden
+                ? t('catalog.forbiddenTitle')
+                : t('catalog.errorTitle')}
+            </h2>
+            <p>
+              {forbidden
+                ? t('catalog.forbiddenDescription')
+                : t('catalog.errorDescription')}
+            </p>
+            {!forbidden && (
+              <Button
+                type="button"
+                onClick={() => void productsQuery.refetch()}
+                loading={productsQuery.isFetching}
+              >
+                {t('catalog.retry')}
+              </Button>
+            )}
+          </section>
+        )}
+
+        {!productsQuery.isPending &&
+          !productsQuery.isError &&
+          activeProductCount === 0 && (
+            <CatalogEmptyState
+              title={t('catalog.emptyTitle')}
+              description={t('catalog.emptyDescription')}
+            />
+          )}
+
+        {!productsQuery.isPending &&
+          !productsQuery.isError &&
+          activeProductCount > 0 &&
+          products.length === 0 && (
+            <CatalogEmptyState
+              title={t('catalog.noResultsTitle')}
+              description={t('catalog.noResultsDescription')}
+            >
+              <Button type="button" variant="secondary" onClick={() => setSearch('')}>
+                {t('catalog.clearSearch')}
+              </Button>
+            </CatalogEmptyState>
+          )}
+
+        {products.length > 0 && (
+          <section className={styles.grid}>
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </section>
+        )}
+      </main>
+    </div>
+  )
+}
+
+interface CatalogEmptyStateProps {
+  title: string
+  description: string
+  children?: React.ReactNode
+}
+
+function CatalogEmptyState({
+  title,
+  description,
+  children,
+}: CatalogEmptyStateProps) {
+  return (
+    <section className={styles.statusPanel}>
+      <PackageIcon />
+      <h2>{title}</h2>
+      <p>{description}</p>
+      {children}
+    </section>
+  )
+}
