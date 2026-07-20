@@ -1,6 +1,6 @@
 export const languageOptions = [
-  { code: 'es', shortLabel: 'ES' },
-  { code: 'en', shortLabel: 'EN' },
+  { code: 'es', shortLabel: 'ES', labelKey: 'common.spanish' },
+  { code: 'en', shortLabel: 'EN', labelKey: 'common.english' },
 ] as const
 
 export type SupportedLanguage = (typeof languageOptions)[number]['code']

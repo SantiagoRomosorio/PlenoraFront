@@ -33,13 +33,36 @@ describe('PreferencesBar', () => {
     const user = userEvent.setup()
     renderPreferences()
 
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'es')
+    await user.click(
+      screen.getByRole('button', { name: 'Language: English' }),
+    )
+    await user.click(screen.getByRole('radio', { name: 'Spanish' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('combobox', { name: 'Idioma' })).toHaveValue('es')
+      expect(
+        screen.getByRole('button', { name: 'Idioma: Español' }),
+      ).toBeInTheDocument()
     })
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('es')
     expect(document.documentElement).toHaveAttribute('lang', 'es')
+  })
+
+  it('closes with Escape and restores focus to the trigger', async () => {
+    const user = userEvent.setup()
+    renderPreferences()
+    const trigger = screen.getByRole('button', {
+      name: 'Language: English',
+    })
+
+    await user.click(trigger)
+    await waitFor(() => {
+      expect(screen.getByRole('radio', { name: 'English' })).toHaveFocus()
+    })
+
+    await user.keyboard('{Escape}')
+
+    expect(screen.queryByRole('group', { name: 'Language' })).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
   })
 
   it('toggles and persists the theme', async () => {

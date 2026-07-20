@@ -1,13 +1,11 @@
-import type { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { changeLanguage } from '@/app/i18n/i18n'
 import {
   defaultLanguage,
   isSupportedLanguage,
-  languageOptions,
 } from '@/app/i18n/languages'
 import { useTheme } from '@/app/theme/use-theme'
-import { GlobeIcon, MoonIcon, SunIcon } from '@/shared/ui/icons'
+import { MoonIcon, SunIcon } from '@/shared/ui/icons'
+import { LanguageMenu } from './LanguageMenu'
 import styles from './PreferencesBar.module.css'
 
 export function PreferencesBar() {
@@ -22,32 +20,9 @@ export function PreferencesBar() {
       ? t('preferences.switchToDark')
       : t('preferences.switchToLight')
 
-  const handleLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const nextLanguage = event.target.value
-
-    if (isSupportedLanguage(nextLanguage)) {
-      void changeLanguage(nextLanguage)
-    }
-  }
-
   return (
     <div className={styles.preferences}>
-      <label className={styles.languageControl}>
-        <span className="sr-only">{t('common.language')}</span>
-        <GlobeIcon className={styles.icon} />
-        <select
-          className={styles.select}
-          value={language}
-          onChange={handleLanguageChange}
-          aria-label={t('common.language')}
-        >
-          {languageOptions.map((option) => (
-            <option key={option.code} value={option.code}>
-              {option.shortLabel}
-            </option>
-          ))}
-        </select>
-      </label>
+      <LanguageMenu language={language} />
 
       <span className={styles.divider} aria-hidden="true" />
 
