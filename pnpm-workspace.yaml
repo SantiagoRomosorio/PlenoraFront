@@ -1,0 +1,10 @@
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Legacy Babel dependency: registry signature verified; this exact 2023
+  # release predates the stronger trust evidence used by newer semver builds.
+  - semver@6.3.1
+blockExoticSubdeps: true
+strictDepBuilds: true
