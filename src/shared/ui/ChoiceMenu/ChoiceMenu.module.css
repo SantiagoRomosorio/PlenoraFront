@@ -147,16 +147,15 @@
 }
 
 .option {
+  width: 100%;
   position: relative;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-}
-
-.input {
-  width: 1px;
-  height: 1px;
-  position: absolute;
-  overflow: hidden;
-  opacity: 0;
 }
 
 .optionContent {
@@ -176,18 +175,22 @@
 }
 
 .option:hover .optionContent,
-.input:focus-visible + .optionContent {
+.option:focus-visible .optionContent {
   color: var(--color-brand-hover);
   background: var(--color-brand-soft);
   border-color: var(--color-border);
 }
 
-.input:focus-visible + .optionContent {
+.option:focus-visible {
+  outline: none;
+}
+
+.option:focus-visible .optionContent {
   outline: 3px solid var(--color-focus);
   outline-offset: 1px;
 }
 
-.input:checked + .optionContent {
+.option[aria-checked='true'] .optionContent {
   color: var(--color-brand-hover);
   background: var(--color-brand-soft);
 }
@@ -213,7 +216,7 @@
   margin-left: 0;
 }
 
-.input:checked + .optionContent .selectionDot {
+.option[aria-checked='true'] .selectionDot {
   background: var(--color-brand-hover);
   border-color: var(--color-brand-hover);
   box-shadow: 0 0 0 3px var(--color-brand-soft);

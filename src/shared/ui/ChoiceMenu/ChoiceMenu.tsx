@@ -37,7 +37,7 @@ export function ChoiceMenu<Value extends string>({
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const optionRefs = useRef(new Map<Value, HTMLInputElement>())
+  const optionRefs = useRef(new Map<Value, HTMLButtonElement>())
   const blurFrameRef = useRef<number | null>(null)
   const controlId = useId()
   const panelId = `${controlId}-panel`
@@ -121,7 +121,7 @@ export function ChoiceMenu<Value extends string>({
   }
 
   const handleOptionKeyDown = (
-    event: KeyboardEvent<HTMLInputElement>,
+    event: KeyboardEvent<HTMLButtonElement>,
     optionIndex: number,
   ) => {
     const currentOption = options[optionIndex]
@@ -192,31 +192,25 @@ export function ChoiceMenu<Value extends string>({
         <fieldset className={styles.panel} id={panelId}>
           <legend className="sr-only">{ariaLabel}</legend>
           {options.map((option, optionIndex) => (
-            <label className={styles.option} key={option.value}>
-              <input
-                className={styles.input}
-                type="radio"
-                name={`${controlId}-choice`}
-                value={option.value}
-                checked={value === option.value}
-                aria-label={option.label}
-                ref={(element) => {
-                  if (element) {
-                    optionRefs.current.set(option.value, element)
-                  } else {
-                    optionRefs.current.delete(option.value)
-                  }
-                }}
-                onChange={() => handleChange(option.value)}
-                onClick={() => {
-                  if (value === option.value) {
-                    closeAndRestoreFocus()
-                  }
-                }}
-                onKeyDown={(event) =>
-                  handleOptionKeyDown(event, optionIndex)
+            <button
+              className={styles.option}
+              key={option.value}
+              type="button"
+              role="radio"
+              aria-checked={value === option.value}
+              aria-label={option.label}
+              ref={(element) => {
+                if (element) {
+                  optionRefs.current.set(option.value, element)
+                } else {
+                  optionRefs.current.delete(option.value)
                 }
-              />
+              }}
+              onClick={() => handleChange(option.value)}
+              onKeyDown={(event) =>
+                handleOptionKeyDown(event, optionIndex)
+              }
+            >
               <span className={styles.optionContent}>
                 <span>{option.label}</span>
                 {option.meta && (
@@ -224,7 +218,7 @@ export function ChoiceMenu<Value extends string>({
                 )}
                 <span className={styles.selectionDot} aria-hidden="true" />
               </span>
-            </label>
+            </button>
           ))}
         </fieldset>
       )}
