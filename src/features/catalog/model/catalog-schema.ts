@@ -7,7 +7,7 @@ export const productSchema: z.ZodType<Product> = z.object({
   name: z.string().min(1),
   description: z.string().nullable(),
   price: z.number().nonnegative(),
-  currency: z.string().length(3),
+  currency: z.string().regex(/^[A-Z]{3}$/),
   categoryId: z.uuid(),
   categoryName: z.string().min(1),
   brandId: z.uuid(),

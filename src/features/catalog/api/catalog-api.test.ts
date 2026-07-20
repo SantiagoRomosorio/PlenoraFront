@@ -63,4 +63,18 @@ describe('catalog API contract', () => {
       developerMessage: 'InvalidApiResponse',
     })
   })
+
+  it('rejects an invalid currency code before rendering', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(successResponse([{ ...product, currency: '123' }])),
+    )
+
+    await expect(
+      listProducts({ accessToken: 'signed-token' }),
+    ).rejects.toMatchObject({
+      status: 502,
+      developerMessage: 'InvalidApiResponse',
+    })
+  })
 })
