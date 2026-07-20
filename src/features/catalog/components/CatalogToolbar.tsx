@@ -8,6 +8,7 @@ interface CatalogToolbarProps {
   search: string
   sort: CatalogSort
   resultCount: number
+  priceSortingAvailable: boolean
   onSearchChange: (value: string) => void
   onSortChange: (value: CatalogSort) => void
 }
@@ -20,6 +21,7 @@ export function CatalogToolbar({
   search,
   sort,
   resultCount,
+  priceSortingAvailable,
   onSearchChange,
   onSortChange,
 }: CatalogToolbarProps) {
@@ -52,8 +54,12 @@ export function CatalogToolbar({
         <span>{t('catalog.sortLabel')}</span>
         <select value={sort} onChange={handleSortChange}>
           <option value="name">{t('catalog.sortName')}</option>
-          <option value="priceAsc">{t('catalog.sortPriceAsc')}</option>
-          <option value="priceDesc">{t('catalog.sortPriceDesc')}</option>
+          {priceSortingAvailable && (
+            <>
+              <option value="priceAsc">{t('catalog.sortPriceAsc')}</option>
+              <option value="priceDesc">{t('catalog.sortPriceDesc')}</option>
+            </>
+          )}
         </select>
       </label>
     </div>

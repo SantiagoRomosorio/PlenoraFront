@@ -13,7 +13,12 @@ export function filterProducts(
   products: Product[],
   search: string,
   sort: CatalogSort,
+  locale?: string,
 ) {
+  const collator = new Intl.Collator(locale, {
+    numeric: true,
+    sensitivity: 'base',
+  })
   const query = normalize(search.trim())
   const visibleProducts = products.filter((product) => {
     if (!product.active) {
@@ -36,14 +41,24 @@ export function filterProducts(
   })
 
   return visibleProducts.toSorted((left, right) => {
+    const currencyOrder = collator.compare(left.currency, right.currency)
+
     if (sort === 'priceAsc') {
-      return left.price - right.price
+      return currencyOrder || left.price - right.price
     }
 
     if (sort === 'priceDesc') {
-      return right.price - left.price
+      return currencyOrder || right.price - left.price
     }
 
-    return left.name.localeCompare(right.name)
+    return collator.compare(left.name, right.name)
   })
+}
+
+export function canSortProductsByPrice(products: Product[]) {
+  const currencies = new Set(
+    products.filter((product) => product.active).map((product) => product.currency),
+  )
+
+  return currencies.size <= 1
 }

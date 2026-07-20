@@ -17,7 +17,7 @@ function getTone(id: string) {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { i18n, t } = useTranslation()
-  const locale = i18n.resolvedLanguage?.startsWith('en') ? 'en-US' : 'es-CO'
+  const locale = i18n.resolvedLanguage ?? i18n.language ?? 'es'
   const price = new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: product.currency,

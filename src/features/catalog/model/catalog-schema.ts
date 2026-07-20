@@ -1,12 +1,14 @@
 import { z } from 'zod'
 import type { Product } from './catalog-types'
 
+const maxSafeMoneyValue = Number.MAX_SAFE_INTEGER / 100
+
 export const productSchema: z.ZodType<Product> = z.object({
   id: z.uuid(),
   sku: z.string().min(1),
   name: z.string().min(1),
   description: z.string().nullable(),
-  price: z.number().nonnegative(),
+  price: z.number().nonnegative().max(maxSafeMoneyValue),
   currency: z.string().regex(/^[A-Z]{3}$/),
   categoryId: z.uuid(),
   categoryName: z.string().min(1),

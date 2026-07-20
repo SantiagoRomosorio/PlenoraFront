@@ -77,4 +77,22 @@ describe('catalog API contract', () => {
       developerMessage: 'InvalidApiResponse',
     })
   })
+
+  it('rejects prices that cannot preserve cents safely', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValue(
+          successResponse([{ ...product, price: Number.MAX_SAFE_INTEGER }]),
+        ),
+    )
+
+    await expect(
+      listProducts({ accessToken: 'signed-token' }),
+    ).rejects.toMatchObject({
+      status: 502,
+      developerMessage: 'InvalidApiResponse',
+    })
+  })
 })

@@ -4,6 +4,7 @@ import { CatalogHeader } from '@/features/catalog/components/CatalogHeader'
 import { CatalogToolbar } from '@/features/catalog/components/CatalogToolbar'
 import { ProductCard } from '@/features/catalog/components/ProductCard'
 import {
+  canSortProductsByPrice,
   filterProducts,
   type CatalogSort,
 } from '@/features/catalog/model/filter-products'
@@ -17,14 +18,25 @@ import styles from './CatalogPage.module.css'
 const skeletonItems = Array.from({ length: 8 }, (_, index) => index)
 
 export function CatalogPage() {
-  const { t } = useTranslation()
+  const { i18n, t } = useTranslation()
   const { signOut, user } = useAuth()
   const productsQuery = useProducts()
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<CatalogSort>('name')
+  const priceSortingAvailable = useMemo(
+    () => canSortProductsByPrice(productsQuery.data ?? []),
+    [productsQuery.data],
+  )
+  const effectiveSort = priceSortingAvailable ? sort : 'name'
   const products = useMemo(
-    () => filterProducts(productsQuery.data ?? [], search, sort),
-    [productsQuery.data, search, sort],
+    () =>
+      filterProducts(
+        productsQuery.data ?? [],
+        search,
+        effectiveSort,
+        i18n.resolvedLanguage,
+      ),
+    [effectiveSort, i18n.resolvedLanguage, productsQuery.data, search],
   )
   const activeProductCount = useMemo(
     () => productsQuery.data?.filter((product) => product.active).length ?? 0,
@@ -59,8 +71,9 @@ export function CatalogPage() {
         {!productsQuery.isPending && !productsQuery.isError && (
           <CatalogToolbar
             search={search}
-            sort={sort}
+            sort={effectiveSort}
             resultCount={products.length}
+            priceSortingAvailable={priceSortingAvailable}
             onSearchChange={setSearch}
             onSortChange={setSort}
           />
