@@ -1,6 +1,6 @@
 import type { Theme } from './theme-context'
 
-const THEME_STORAGE_KEY = 'ecommerce.preferences.theme'
+const THEME_STORAGE_KEY = 'plenora.preferences.theme'
 
 function isTheme(value: string | null): value is Theme {
   return value === 'light' || value === 'dark'

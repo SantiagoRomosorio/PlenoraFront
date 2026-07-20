@@ -1,6 +1,6 @@
 export const esTranslation = {
   common: {
-    brand: 'Ecommerce',
+    brand: 'Plenora',
     language: 'Idioma',
     spanish: 'Español',
     english: 'Inglés',

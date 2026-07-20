@@ -8,7 +8,7 @@ import {
 import type { SupportedLanguage } from './languages'
 import { resources } from './resources'
 
-const LANGUAGE_STORAGE_KEY = 'ecommerce.preferences.language'
+const LANGUAGE_STORAGE_KEY = 'plenora.preferences.language'
 
 function resolveInitialLanguage(): SupportedLanguage {
   const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)

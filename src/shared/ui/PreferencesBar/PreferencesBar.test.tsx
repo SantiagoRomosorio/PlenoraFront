@@ -5,8 +5,8 @@ import { i18n } from '@/app/i18n/i18n'
 import { ThemeProvider } from '@/app/theme/ThemeProvider'
 import { PreferencesBar } from './PreferencesBar'
 
-const LANGUAGE_STORAGE_KEY = 'ecommerce.preferences.language'
-const THEME_STORAGE_KEY = 'ecommerce.preferences.theme'
+const LANGUAGE_STORAGE_KEY = 'plenora.preferences.language'
+const THEME_STORAGE_KEY = 'plenora.preferences.theme'
 
 beforeEach(async () => {
   localStorage.clear()

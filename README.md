@@ -1,7 +1,6 @@
-# Ecommerce Simulation Front
+# Plenora
 
-Frontend modular para Ecommerce Simulation, construido con React, TypeScript y
-Vite.
+Frontend modular de Plenora, construido con React, TypeScript y Vite.
 
 ## Requisitos
 

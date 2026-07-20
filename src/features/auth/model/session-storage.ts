@@ -1,6 +1,6 @@
 import type { SessionCredential } from './auth-types'
 
-const SESSION_STORAGE_KEY = 'ecommerce.auth.session'
+const SESSION_STORAGE_KEY = 'plenora.auth.session'
 
 function isSessionCredential(value: unknown): value is SessionCredential {
   if (!value || typeof value !== 'object') {

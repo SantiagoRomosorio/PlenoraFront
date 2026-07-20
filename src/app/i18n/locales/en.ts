@@ -2,7 +2,7 @@ import type { TranslationResource } from './es'
 
 export const enTranslation = {
   common: {
-    brand: 'Ecommerce',
+    brand: 'Plenora',
     language: 'Language',
     spanish: 'Spanish',
     english: 'English',
@@ -33,7 +33,7 @@ export const enTranslation = {
     hidePassword: 'Hide password',
     submit: 'Sign in',
     submitting: 'Signing in…',
-    noAccount: 'New to Ecommerce?',
+    noAccount: 'New to Plenora?',
     createAccount: 'Create account',
     accountPending: 'Registration will be available soon.',
     secureNote: 'Your sign-in is sent securely to the server.',
