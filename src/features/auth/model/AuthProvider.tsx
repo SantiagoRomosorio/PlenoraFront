@@ -19,6 +19,14 @@ import {
 
 const currentUserQueryKey = ['auth', 'current-user'] as const
 
+function shouldRetrySession(failureCount: number, error: Error) {
+  return (
+    failureCount < 2 &&
+    error instanceof ApiError &&
+    (error.status === 0 || error.status >= 500)
+  )
+}
+
 export function AuthProvider({ children }: PropsWithChildren) {
   const queryClient = useQueryClient()
   const [credential, setCredential] = useState<SessionCredential | null>(
@@ -35,7 +43,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
       return getCurrentUser(credential.accessToken)
     },
     enabled: credential !== null,
-    retry: false,
+    retry: shouldRetrySession,
+    retryDelay: (attempt) => Math.min(500 * 2 ** attempt, 2_000),
     staleTime: Number.POSITIVE_INFINITY,
   })
 
@@ -56,7 +65,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, [sessionIsUnauthorized])
 
   useEffect(() => {
-    if (!credential) {
+    if (!credential || sessionIsUnauthorized) {
       return undefined
     }
 
@@ -64,7 +73,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const timeoutId = window.setTimeout(signOut, remainingTime)
 
     return () => window.clearTimeout(timeoutId)
-  }, [credential, signOut])
+  }, [credential, sessionIsUnauthorized, signOut])
 
   const signIn = useCallback(
     async (input: LoginInput) => {
@@ -85,6 +94,11 @@ export function AuthProvider({ children }: PropsWithChildren) {
     [queryClient],
   )
 
+  const { refetch: refetchCurrentUser } = currentUserQuery
+  const retrySession = useCallback(async () => {
+    await refetchCurrentUser()
+  }, [refetchCurrentUser])
+
   const status: AuthContextValue['status'] = credential
     ? sessionIsUnauthorized
       ? 'anonymous'
@@ -101,8 +115,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
       user: currentUserQuery.data ?? null,
       signIn,
       signOut,
+      retrySession,
     }),
-    [currentUserQuery.data, signIn, signOut, status],
+    [currentUserQuery.data, retrySession, signIn, signOut, status],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

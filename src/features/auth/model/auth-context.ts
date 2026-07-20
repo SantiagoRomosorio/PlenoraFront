@@ -10,6 +10,7 @@ export interface AuthContextValue {
   user: AuthenticatedUser | null
   signIn: (input: LoginInput) => Promise<AuthenticatedUser>
   signOut: () => void
+  retrySession: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

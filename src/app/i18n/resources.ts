@@ -49,6 +49,12 @@ export const resources = {
       },
       session: {
         loading: 'Comprobando tu sesión…',
+        unavailableTitle: 'No pudimos comprobar tu sesión',
+        unavailableDescription:
+          'El servidor no respondió. Puedes volver a intentarlo sin iniciar sesión de nuevo.',
+        retry: 'Volver a intentar',
+        retrying: 'Comprobando…',
+        signInAgain: 'Iniciar con otra cuenta',
         title: 'Inicio de sesión correcto',
         greeting: 'Hola, {{name}}',
         description:
@@ -108,6 +114,12 @@ export const resources = {
       },
       session: {
         loading: 'Checking your session…',
+        unavailableTitle: 'We could not verify your session',
+        unavailableDescription:
+          'The server did not respond. You can retry without signing in again.',
+        retry: 'Try again',
+        retrying: 'Checking…',
+        signInAgain: 'Use another account',
         title: 'You are signed in',
         greeting: 'Hello, {{name}}',
         description:

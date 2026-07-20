@@ -1,0 +1,41 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--color-page);
+}
+
+.card {
+  width: min(100%, 440px);
+  padding: clamp(28px, 6vw, 44px);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--space-6);
+  color: var(--color-brand);
+}
+
+.card h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.card p {
+  margin: var(--space-3) 0 var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-4);
+}
