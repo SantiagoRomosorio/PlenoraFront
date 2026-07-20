@@ -1,0 +1,62 @@
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { i18n } from '@/app/i18n/i18n'
+import { ThemeProvider } from '@/app/theme/ThemeProvider'
+import { PreferencesBar } from './PreferencesBar'
+
+const LANGUAGE_STORAGE_KEY = 'ecommerce.preferences.language'
+const THEME_STORAGE_KEY = 'ecommerce.preferences.theme'
+
+beforeEach(async () => {
+  localStorage.clear()
+  localStorage.setItem(THEME_STORAGE_KEY, 'light')
+  await i18n.changeLanguage('en')
+})
+
+afterEach(() => {
+  cleanup()
+  document.documentElement.removeAttribute('data-theme')
+  document.documentElement.style.removeProperty('color-scheme')
+})
+
+function renderPreferences() {
+  return render(
+    <ThemeProvider>
+      <PreferencesBar />
+    </ThemeProvider>,
+  )
+}
+
+describe('PreferencesBar', () => {
+  it('changes and persists the selected language', async () => {
+    const user = userEvent.setup()
+    renderPreferences()
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'es')
+
+    await waitFor(() => {
+      expect(screen.getByRole('combobox', { name: 'Idioma' })).toHaveValue('es')
+    })
+    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('es')
+    expect(document.documentElement).toHaveAttribute('lang', 'es')
+  })
+
+  it('toggles and persists the theme', async () => {
+    const user = userEvent.setup()
+    renderPreferences()
+
+    await user.click(
+      screen.getByRole('button', { name: 'Switch to dark theme' }),
+    )
+
+    await waitFor(() => {
+      expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+    })
+    expect(document.documentElement).toHaveStyle({ colorScheme: 'dark' })
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
+    expect(
+      screen.getByRole('button', { name: 'Switch to light theme' }),
+    ).toBeInTheDocument()
+  })
+})
