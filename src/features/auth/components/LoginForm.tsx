@@ -136,8 +136,10 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
         />
 
         <Button type="submit" fullWidth loading={isSubmitting}>
-          {isSubmitting ? t('login.submitting') : t('login.submit')}
-          {!isSubmitting && <ArrowRightIcon className={styles.submitIcon} />}
+          <span className={styles.submitContent}>
+            {isSubmitting ? t('login.submitting') : t('login.submit')}
+            {!isSubmitting && <ArrowRightIcon className={styles.submitIcon} />}
+          </span>
         </Button>
       </form>
 
