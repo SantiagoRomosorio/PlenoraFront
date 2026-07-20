@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Product } from '@/features/catalog/model/catalog-types'
+import { resolveProductImage } from '@/features/catalog/model/product-image-manifest'
 import { PackageIcon } from '@/shared/ui/icons'
 import styles from './ProductCard.module.css'
 
@@ -17,6 +19,9 @@ function getTone(id: string) {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { i18n, t } = useTranslation()
+  const [failedImageSku, setFailedImageSku] = useState<string | null>(null)
+  const productImage = resolveProductImage(product.sku)
+  const showProductImage = productImage && failedImageSku !== product.sku
   const locale = i18n.resolvedLanguage ?? i18n.language ?? 'es'
   const price = new Intl.NumberFormat(locale, {
     style: 'currency',
@@ -26,9 +31,26 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className={styles.card}>
-      <div className={`${styles.preview} ${styles[getTone(product.id)]}`}>
-        <span className={styles.previewGlow} aria-hidden="true" />
-        <PackageIcon aria-hidden="true" />
+      <div
+        className={`${styles.preview} ${styles[getTone(product.id)]} ${showProductImage ? styles.withImage : ''}`}
+      >
+        {showProductImage ? (
+          <img
+            className={styles.productImage}
+            src={productImage.src}
+            alt=""
+            width={productImage.width}
+            height={productImage.height}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailedImageSku(product.sku)}
+          />
+        ) : (
+          <>
+            <span className={styles.previewGlow} aria-hidden="true" />
+            <PackageIcon aria-hidden="true" />
+          </>
+        )}
         <span className={styles.category}>{product.categoryName}</span>
       </div>
 
