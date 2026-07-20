@@ -4,8 +4,8 @@ import type {
   AuthTokenResponse,
   LoginInput,
 } from '@/features/auth/model/auth-types'
-import { ApiError } from '@/shared/api/api-error'
 import { apiRequest } from '@/shared/api/http-client'
+import { parseApiData } from '@/shared/api/parse-api-data'
 
 const authTokenSchema: z.ZodType<AuthTokenResponse> = z.object({
   accessToken: z.string().min(1),
@@ -22,27 +22,17 @@ const authenticatedUserSchema: z.ZodType<AuthenticatedUser> = z.object({
   createdAt: z.string().min(1),
 })
 
-function validateData<T>(schema: z.ZodType<T>, data: unknown): T {
-  const result = schema.safeParse(data)
-
-  if (!result.success) {
-    throw new ApiError('The server returned invalid authentication data', {
-      status: 502,
-      developerMessage: 'InvalidApiResponse',
-      data: result.error.issues,
-    })
-  }
-
-  return result.data
-}
-
 export async function login(input: LoginInput) {
   const data = await apiRequest<unknown>('/auth/login', {
     method: 'POST',
     body: input,
   })
 
-  return validateData(authTokenSchema, data)
+  return parseApiData(
+    authTokenSchema,
+    data,
+    'The server returned invalid authentication data',
+  )
 }
 
 export async function getCurrentUser(accessToken: string) {
@@ -51,5 +41,9 @@ export async function getCurrentUser(accessToken: string) {
     accessToken,
   })
 
-  return validateData(authenticatedUserSchema, data)
+  return parseApiData(
+    authenticatedUserSchema,
+    data,
+    'The server returned invalid authentication data',
+  )
 }
