@@ -60,7 +60,7 @@
 }
 
 .passwordToggle:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-focus) 35%, transparent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 1px;
 }
 

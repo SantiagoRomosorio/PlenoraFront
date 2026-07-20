@@ -26,7 +26,7 @@
 
 .inputShell:focus-within {
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 18%, transparent);
+  box-shadow: 0 0 0 3px var(--color-focus);
 }
 
 .invalid {
@@ -35,7 +35,7 @@
 
 .invalid:focus-within {
   border-color: var(--color-danger);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 16%, transparent);
+  box-shadow: 0 0 0 3px var(--color-danger);
 }
 
 .input {
@@ -50,7 +50,7 @@
 }
 
 .input::placeholder {
-  color: color-mix(in srgb, var(--color-text-muted) 78%, transparent);
+  color: var(--color-text-muted);
 }
 
 .trailing {
