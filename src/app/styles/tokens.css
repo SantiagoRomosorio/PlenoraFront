@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+
+  --color-brand: #2b1740;
+  --color-brand-hover: #3a2054;
+  --color-brand-active: #21102f;
+  --color-brand-soft: #f1eaf5;
+  --color-accent: #f2b84b;
+  --color-on-brand: #ffffff;
+
+  --color-page: #f8f5fa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-input: #ffffff;
+  --color-text: #211a27;
+  --color-text-muted: #695f70;
+  --color-border: #d8d1dc;
+  --color-border-strong: #bdb3c3;
+  --color-focus: #7b5499;
+  --color-danger: #b42318;
+  --color-danger-soft: #fff0ee;
+  --color-success: #197a55;
+
+  --shadow-sm: 0 1px 2px rgb(43 23 64 / 8%);
+  --shadow-md: 0 18px 48px rgb(43 23 64 / 12%);
+  --shadow-control: 0 8px 24px rgb(22 10 34 / 10%);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --font-sans:
+    'Segoe UI Variable', 'Segoe UI', Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --transition-fast: 160ms ease;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-brand-hover: #5b3479;
+  --color-brand-active: #23102f;
+  --color-brand-soft: #2b2033;
+
+  --color-page: #120e16;
+  --color-surface: #1b1521;
+  --color-surface-raised: #211929;
+  --color-input: #17111c;
+  --color-text: #f7f2fa;
+  --color-text-muted: #b9afc0;
+  --color-border: #3a3040;
+  --color-border-strong: #55465e;
+  --color-focus: #b791d0;
+  --color-danger: #ffb4ab;
+  --color-danger-soft: #3b1f22;
+  --color-success: #75d6ad;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 22%);
+  --shadow-md: 0 24px 64px rgb(0 0 0 / 34%);
+  --shadow-control: 0 8px 24px rgb(0 0 0 / 24%);
+}
