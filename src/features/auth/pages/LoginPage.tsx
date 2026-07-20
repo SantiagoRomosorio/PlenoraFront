@@ -21,7 +21,7 @@ export function LoginPage() {
 
   const handleLogin = async (input: LoginInput) => {
     await signIn(input)
-    await navigate(paths.home, { replace: true })
+    await navigate(paths.catalog, { replace: true })
   }
 
   return (

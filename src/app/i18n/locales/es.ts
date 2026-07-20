@@ -87,12 +87,6 @@ export const esTranslation = {
     retry: 'Volver a intentar',
     retrying: 'Comprobando…',
     signInAgain: 'Iniciar con otra cuenta',
-    title: 'Inicio de sesión correcto',
-    greeting: 'Hola, {{name}}',
-    description:
-      'La autenticación ya está conectada. El catálogo será el siguiente módulo.',
-    role: 'Rol',
-    signOut: 'Cerrar sesión',
   },
 } as const
 

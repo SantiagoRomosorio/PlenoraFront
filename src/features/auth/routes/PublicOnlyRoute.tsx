@@ -12,7 +12,7 @@ export function PublicOnlyRoute({ children }: PropsWithChildren) {
   }
 
   if (status === 'authenticated') {
-    return <Navigate to={paths.home} replace />
+    return <Navigate to={paths.catalog} replace />
   }
 
   return children

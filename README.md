@@ -41,12 +41,14 @@ src/
 └── shared/    # API base y componentes realmente reutilizables
 ```
 
-El primer corte vertical está en `features/auth` e incluye:
+Los primeros cortes verticales están en `features/auth` y `features/catalog` e incluyen:
 
 - Login conectado a `POST /api/auth/login`.
 - Carga del usuario mediante `GET /api/users/me`.
 - Sesión temporal en `sessionStorage`.
-- Ruta protegida y cierre de sesión local.
+- Catálogo protegido con búsqueda y ordenamiento local.
+- Estados de carga, error, vacío y acceso denegado.
+- Cierre de sesión local.
 - Tema claro y oscuro.
 - Traducciones en español e inglés, preparadas para agregar más idiomas.
 

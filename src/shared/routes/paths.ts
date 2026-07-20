@@ -1,4 +1,4 @@
 export const paths = Object.freeze({
-  home: '/',
+  catalog: '/catalogo',
   login: '/login',
 })

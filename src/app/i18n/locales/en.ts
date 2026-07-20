@@ -88,11 +88,5 @@ export const enTranslation = {
     retry: 'Try again',
     retrying: 'Checking…',
     signInAgain: 'Use another account',
-    title: 'You are signed in',
-    greeting: 'Hello, {{name}}',
-    description:
-      'Authentication is now connected. The catalog will be the next module.',
-    role: 'Role',
-    signOut: 'Sign out',
   },
 } as const satisfies TranslationResource
