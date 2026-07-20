@@ -38,6 +38,7 @@ export function ChoiceMenu<Value extends string>({
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const optionRefs = useRef(new Map<Value, HTMLInputElement>())
+  const blurFrameRef = useRef<number | null>(null)
   const controlId = useId()
   const panelId = `${controlId}-panel`
   const selectedOption =
@@ -68,15 +69,43 @@ export function ChoiceMenu<Value extends string>({
     }
   }, [open, value])
 
+  useEffect(
+    () => () => {
+      if (blurFrameRef.current !== null) {
+        cancelAnimationFrame(blurFrameRef.current)
+      }
+    },
+    [],
+  )
+
   const closeAndRestoreFocus = () => {
+    if (blurFrameRef.current !== null) {
+      cancelAnimationFrame(blurFrameRef.current)
+      blurFrameRef.current = null
+    }
+
     setOpen(false)
     triggerRef.current?.focus()
   }
 
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
-      setOpen(false)
+    const container = event.currentTarget
+
+    if (container.contains(event.relatedTarget)) {
+      return
     }
+
+    if (blurFrameRef.current !== null) {
+      cancelAnimationFrame(blurFrameRef.current)
+    }
+
+    blurFrameRef.current = requestAnimationFrame(() => {
+      blurFrameRef.current = null
+
+      if (!container.contains(document.activeElement)) {
+        setOpen(false)
+      }
+    })
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -178,8 +207,12 @@ export function ChoiceMenu<Value extends string>({
                     optionRefs.current.delete(option.value)
                   }
                 }}
-                onChange={() => onChange(option.value)}
-                onClick={closeAndRestoreFocus}
+                onChange={() => handleChange(option.value)}
+                onClick={() => {
+                  if (value === option.value) {
+                    closeAndRestoreFocus()
+                  }
+                }}
                 onKeyDown={(event) =>
                   handleOptionKeyDown(event, optionIndex)
                 }

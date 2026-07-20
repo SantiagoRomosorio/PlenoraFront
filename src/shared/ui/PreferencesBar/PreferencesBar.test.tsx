@@ -36,7 +36,7 @@ describe('PreferencesBar', () => {
     await user.click(
       screen.getByRole('button', { name: 'Language: English' }),
     )
-    await user.click(screen.getByRole('radio', { name: 'Spanish' }))
+    await user.click(screen.getByText('Spanish', { exact: true }))
 
     await waitFor(() => {
       expect(

@@ -1,4 +1,10 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { useState } from 'react'
@@ -28,6 +34,55 @@ afterEach(() => {
 })
 
 describe('ChoiceMenu', () => {
+  it('selects an option from its visible content', async () => {
+    const user = userEvent.setup()
+    render(<ChoiceMenuHarness />)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Sort products: Name' }),
+    )
+    await waitFor(() => {
+      expect(screen.getByRole('radio', { name: 'Name' })).toHaveFocus()
+    })
+
+    await user.click(screen.getByText('Price: low to high', { exact: true }))
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Sort products: Price: low to high',
+      }),
+    ).toHaveFocus()
+    expect(
+      screen.queryByRole('group', { name: 'Sort products' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('closes after clicking the already selected option', async () => {
+    const user = userEvent.setup()
+    render(<ChoiceMenuHarness />)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Sort products: Name' }),
+    )
+    await waitFor(() => {
+      expect(screen.getByRole('radio', { name: 'Name' })).toHaveFocus()
+    })
+
+    await user.click(
+      within(screen.getByRole('group', { name: 'Sort products' })).getByText(
+        'Name',
+        { exact: true },
+      ),
+    )
+
+    expect(
+      screen.queryByRole('group', { name: 'Sort products' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Sort products: Name' }),
+    ).toHaveFocus()
+  })
+
   it('navigates options with the keyboard and closes on confirmation', async () => {
     const user = userEvent.setup()
     render(<ChoiceMenuHarness />)

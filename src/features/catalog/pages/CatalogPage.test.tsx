@@ -19,7 +19,10 @@ vi.mock('@/features/catalog/model/use-products', () => ({
   useProducts: useProductsMock,
 }))
 
-function createProduct(currency: string): Product {
+function createProduct(
+  currency: string,
+  overrides: Partial<Product> = {},
+): Product {
   return {
     id: `5a196ec5-55e0-40e5-8b45-${currency}`,
     sku: `PLENORA-${currency}`,
@@ -35,6 +38,7 @@ function createProduct(currency: string): Product {
     active: true,
     createdAt: '2026-07-20T12:00:00Z',
     updatedAt: '2026-07-20T12:00:00Z',
+    ...overrides,
   }
 }
 
@@ -108,5 +112,52 @@ describe('CatalogPage', () => {
 
     expect(within(sort).getAllByRole('radio')).toHaveLength(1)
     expect(within(sort).getByRole('radio')).toHaveAccessibleName('Name')
+  })
+
+  it('reorders product cards when a visible sort option is selected', async () => {
+    const user = userEvent.setup()
+    useProductsMock.mockReturnValue(
+      queryState({
+        data: [
+          createProduct('COP', {
+            id: '10000000-0000-4000-8000-000000000001',
+            sku: 'CHEAP',
+            name: 'Basic product',
+            price: 100,
+          }),
+          createProduct('COP', {
+            id: '10000000-0000-4000-8000-000000000002',
+            sku: 'PREMIUM',
+            name: 'Premium product',
+            price: 300,
+          }),
+          createProduct('COP', {
+            id: '10000000-0000-4000-8000-000000000003',
+            sku: 'STANDARD',
+            name: 'Standard product',
+            price: 200,
+          }),
+        ],
+      }),
+    )
+
+    render(<CatalogPage />)
+    await user.click(
+      screen.getByRole('button', { name: 'Sort products: Name' }),
+    )
+    await user.click(
+      screen.getByText('Price: high to low', { exact: true }),
+    )
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Sort products: Price: high to low',
+      }),
+    ).toBeInTheDocument()
+    expect(
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual(['Premium product', 'Standard product', 'Basic product'])
   })
 })
