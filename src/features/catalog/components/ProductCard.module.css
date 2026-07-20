@@ -139,6 +139,7 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
@@ -147,12 +148,15 @@
 }
 
 .footer strong {
+  min-width: 0;
   color: var(--color-text);
   font-size: 1.02rem;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .footer span {
+  margin-left: auto;
   font-size: 0.7rem;
   font-weight: 750;
   text-align: right;
