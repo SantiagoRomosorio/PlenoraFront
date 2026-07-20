@@ -97,7 +97,7 @@ export function CatalogPage() {
         )}
 
         {productsQuery.isError && (
-          <section className={styles.statusPanel}>
+          <section className={styles.statusPanel} role="alert">
             <PackageIcon />
             <h2>
               {forbidden
