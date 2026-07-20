@@ -51,7 +51,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const signOut = useCallback(() => {
     clearSessionCredential()
     setCredential(null)
-    queryClient.removeQueries({ queryKey: currentUserQueryKey })
+    queryClient.clear()
   }, [queryClient])
 
   const sessionIsUnauthorized =
@@ -113,11 +113,23 @@ export function AuthProvider({ children }: PropsWithChildren) {
     () => ({
       status,
       user: currentUserQuery.data ?? null,
+      accessToken:
+        credential && !sessionIsUnauthorized
+          ? credential.accessToken
+          : null,
       signIn,
       signOut,
       retrySession,
     }),
-    [currentUserQuery.data, retrySession, signIn, signOut, status],
+    [
+      credential,
+      currentUserQuery.data,
+      retrySession,
+      sessionIsUnauthorized,
+      signIn,
+      signOut,
+      status,
+    ],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

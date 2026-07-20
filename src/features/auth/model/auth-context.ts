@@ -8,6 +8,7 @@ import type {
 export interface AuthContextValue {
   status: AuthStatus
   user: AuthenticatedUser | null
+  accessToken: string | null
   signIn: (input: LoginInput) => Promise<AuthenticatedUser>
   signOut: () => void
   retrySession: () => Promise<void>
