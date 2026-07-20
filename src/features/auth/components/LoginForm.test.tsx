@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { i18n } from '@/app/i18n/i18n'
@@ -47,6 +47,28 @@ describe('LoginForm', () => {
 
     expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument()
     expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('translates an existing validation error when language changes', async () => {
+    await i18n.changeLanguage('es')
+    const user = userEvent.setup()
+
+    render(<LoginForm onSubmit={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
+    expect(
+      await screen.findByText('Escribe tu correo electrónico.'),
+    ).toBeInTheDocument()
+
+    await act(async () => {
+      await i18n.changeLanguage('en')
+    })
+
+    expect(
+      await screen.findByText('Enter your email address.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Escribe tu correo electrónico.'),
+    ).not.toBeInTheDocument()
   })
 
   it('toggles the password visibility and accessible action label', async () => {

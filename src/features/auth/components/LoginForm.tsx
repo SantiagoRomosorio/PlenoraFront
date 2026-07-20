@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import type { LoginInput } from '@/features/auth/model/auth-types'
 import {
-  createLoginSchema,
+  isLoginValidationKey,
+  loginSchema,
 } from '@/features/auth/model/login-schema'
 import type { LoginFormValues } from '@/features/auth/model/login-schema'
 import { ApiError } from '@/shared/api/api-error'
@@ -23,26 +24,23 @@ interface LoginFormProps {
   onSubmit: (input: LoginInput) => Promise<void>
 }
 
+type SubmissionErrorKey =
+  | 'login.errors.invalidCredentials'
+  | 'login.errors.connection'
+  | 'login.errors.generic'
+
 export function LoginForm({ onSubmit }: LoginFormProps) {
   const { t } = useTranslation()
   const [showPassword, setShowPassword] = useState(false)
-  const [submissionError, setSubmissionError] = useState<string | null>(null)
+  const [submissionError, setSubmissionError] =
+    useState<SubmissionErrorKey | null>(null)
   const [showRegistrationNotice, setShowRegistrationNotice] = useState(false)
-  const schema = useMemo(
-    () =>
-      createLoginSchema({
-        emailRequired: t('login.errors.emailRequired'),
-        emailInvalid: t('login.errors.emailInvalid'),
-        passwordRequired: t('login.errors.passwordRequired'),
-      }),
-    [t],
-  )
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(loginSchema),
     defaultValues: {
       email: '',
       password: '',
@@ -57,7 +55,7 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
       await onSubmit(values)
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
-        setSubmissionError(t('login.errors.invalidCredentials'))
+        setSubmissionError('login.errors.invalidCredentials')
         return
       }
 
@@ -65,11 +63,11 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
         error instanceof ApiError &&
         (error.status === 0 || error.status >= 500)
       ) {
-        setSubmissionError(t('login.errors.connection'))
+        setSubmissionError('login.errors.connection')
         return
       }
 
-      setSubmissionError(t('login.errors.generic'))
+      setSubmissionError('login.errors.generic')
     }
   }
 
@@ -88,7 +86,7 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
         }}
         noValidate
       >
-        {submissionError && <Alert>{submissionError}</Alert>}
+        {submissionError && <Alert>{t(submissionError)}</Alert>}
 
         <TextField
           label={t('login.emailLabel')}
@@ -97,7 +95,11 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
-          error={errors.email?.message}
+          error={
+            isLoginValidationKey(errors.email?.message)
+              ? t(errors.email.message)
+              : undefined
+          }
           {...register('email')}
         />
 
@@ -106,7 +108,11 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
           placeholder={t('login.passwordPlaceholder')}
           type={showPassword ? 'text' : 'password'}
           autoComplete="current-password"
-          error={errors.password?.message}
+          error={
+            isLoginValidationKey(errors.password?.message)
+              ? t(errors.password.message)
+              : undefined
+          }
           trailing={
             <button
               className={styles.passwordToggle}
