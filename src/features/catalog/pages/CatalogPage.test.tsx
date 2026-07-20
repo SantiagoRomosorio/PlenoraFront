@@ -1,0 +1,108 @@
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { i18n } from '@/app/i18n/i18n'
+import type { Product } from '@/features/catalog/model/catalog-types'
+import { ApiError } from '@/shared/api/api-error'
+import { CatalogPage } from './CatalogPage'
+
+const { useAuthMock, useProductsMock } = vi.hoisted(() => ({
+  useAuthMock: vi.fn(),
+  useProductsMock: vi.fn(),
+}))
+
+vi.mock('@/features/auth/model/use-auth', () => ({
+  useAuth: useAuthMock,
+}))
+
+vi.mock('@/features/catalog/model/use-products', () => ({
+  useProducts: useProductsMock,
+}))
+
+function createProduct(currency: string): Product {
+  return {
+    id: `5a196ec5-55e0-40e5-8b45-${currency}`,
+    sku: `PLENORA-${currency}`,
+    name: `${currency} product`,
+    description: 'Catalog product',
+    price: 100,
+    currency,
+    categoryId: '6776302f-602d-4306-906b-4ec1784166aa',
+    categoryName: 'Home',
+    brandId: '2791313c-d091-4872-8d8a-8ea3c878b633',
+    brandName: 'Plenora',
+    stockQuantity: 3,
+    active: true,
+    createdAt: '2026-07-20T12:00:00Z',
+    updatedAt: '2026-07-20T12:00:00Z',
+  }
+}
+
+function queryState(overrides: Record<string, unknown> = {}) {
+  return {
+    data: undefined,
+    error: null,
+    isError: false,
+    isFetching: false,
+    isPending: false,
+    refetch: vi.fn().mockResolvedValue(undefined),
+    ...overrides,
+  }
+}
+
+beforeEach(async () => {
+  await i18n.changeLanguage('en')
+  useAuthMock.mockReturnValue({
+    signOut: vi.fn(),
+    user: { fullName: 'Test Buyer' },
+  })
+})
+
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+})
+
+describe('CatalogPage', () => {
+  it('announces the loading state', () => {
+    useProductsMock.mockReturnValue(queryState({ isPending: true }))
+
+    render(<CatalogPage />)
+
+    expect(screen.getByText('Loading catalog…')).toBeInTheDocument()
+  })
+
+  it('announces an error and lets the user retry', async () => {
+    const refetch = vi.fn().mockResolvedValue(undefined)
+    useProductsMock.mockReturnValue(
+      queryState({
+        error: new ApiError('Server error', {
+          status: 500,
+          developerMessage: null,
+          data: null,
+        }),
+        isError: true,
+        refetch,
+      }),
+    )
+
+    render(<CatalogPage />)
+    const alert = screen.getByRole('alert')
+
+    expect(alert).toHaveTextContent('We could not load the catalog')
+    await userEvent.click(within(alert).getByRole('button', { name: 'Try again' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
+  it('hides price sorting when active products use different currencies', () => {
+    useProductsMock.mockReturnValue(
+      queryState({ data: [createProduct('COP'), createProduct('USD')] }),
+    )
+
+    render(<CatalogPage />)
+    const sort = screen.getByRole('combobox', { name: 'Sort products' })
+
+    expect(within(sort).getAllByRole('option')).toHaveLength(1)
+    expect(within(sort).getByRole('option')).toHaveTextContent('Name')
+  })
+})
