@@ -9,6 +9,30 @@
       content="Inicia sesión para continuar en Ecommerce."
     />
     <meta name="theme-color" content="#2b1740" />
+    <script>
+      ;(() => {
+        try {
+          const storedTheme = localStorage.getItem(
+            'ecommerce.preferences.theme',
+          )
+          const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+          const theme =
+            storedTheme === 'light' || storedTheme === 'dark'
+              ? storedTheme
+              : systemTheme
+
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', theme === 'dark' ? '#120e16' : '#f8f5fa')
+        } catch {
+          // The light theme remains the safe default when storage is unavailable.
+        }
+      })()
+    </script>
     <title>Ecommerce | Iniciar sesión</title>
   </head>
   <body>
