@@ -1,0 +1,120 @@
+.wrapper {
+  width: 100%;
+}
+
+.header {
+  margin-bottom: var(--space-8);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-brand-hover);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:global(:root[data-theme='dark']) .eyebrow {
+  color: #c9a6df;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  font-weight: 740;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.passwordToggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.passwordToggle:hover {
+  color: var(--color-text);
+  background: var(--color-brand-soft);
+}
+
+.passwordToggle:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-focus) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.passwordToggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.submitIcon {
+  width: 19px;
+  height: 19px;
+  transition: transform var(--transition-fast);
+}
+
+.form button:hover .submitIcon {
+  transform: translateX(3px);
+}
+
+.accountPrompt {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.secureNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+}
+
+.secureNote svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-success);
+}
+
+@media (max-width: 520px) {
+  .header {
+    margin-bottom: var(--space-6);
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .accountPrompt {
+    flex-wrap: wrap;
+  }
+}

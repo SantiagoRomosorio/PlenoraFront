@@ -1,0 +1,232 @@
+.panel {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 68px);
+  color: #ffffff;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 5%), transparent 42%),
+    #2b1740;
+  isolation: isolate;
+}
+
+.glowOne,
+.glowTwo {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.glowOne {
+  width: 460px;
+  height: 460px;
+  top: -230px;
+  right: -180px;
+  background: radial-gradient(circle, rgb(242 184 75 / 28%), transparent 67%);
+}
+
+.glowTwo {
+  width: 520px;
+  height: 520px;
+  bottom: -310px;
+  left: -210px;
+  background: radial-gradient(circle, rgb(178 128 211 / 24%), transparent 66%);
+}
+
+.dotGrid {
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 110px;
+  top: 18%;
+  right: 3%;
+  opacity: 0.24;
+  background-image: radial-gradient(circle, #ffffff 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to left, black, transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.brandMark {
+  width: 42px;
+  height: 42px;
+  color: var(--color-accent);
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 18%));
+}
+
+.content {
+  width: min(100%, 570px);
+  margin: auto 0;
+  padding: 72px 0 54px;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-5);
+  color: #f4cf83;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.content h2 {
+  max-width: 610px;
+  margin: 0;
+  font-size: clamp(2.5rem, 4.5vw, 4.8rem);
+  font-weight: 720;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 510px;
+  margin: var(--space-6) 0 0;
+  color: rgb(255 255 255 / 72%);
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: rgb(255 255 255 / 86%);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.benefitIcon {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  color: #f4cf83;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 9px;
+}
+
+.benefitIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.orderCard {
+  width: min(100%, 500px);
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 14px 16px;
+  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(15px);
+}
+
+.productPreview {
+  width: 56px;
+  height: 54px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f2b84b, #d98d4a);
+  border-radius: 14px;
+}
+
+.productPreview span {
+  position: absolute;
+  display: block;
+  background: rgb(43 23 64 / 32%);
+  border-radius: 50%;
+}
+
+.productPreview span:nth-child(1) {
+  width: 38px;
+  height: 38px;
+  top: 17px;
+  left: 24px;
+}
+
+.productPreview span:nth-child(2) {
+  width: 17px;
+  height: 17px;
+  top: 9px;
+  left: 10px;
+}
+
+.productPreview span:nth-child(3) {
+  width: 34px;
+  height: 5px;
+  bottom: 9px;
+  left: 10px;
+  background: rgb(255 255 255 / 45%);
+  border-radius: 4px;
+}
+
+.cardCopy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.cardCopy strong {
+  overflow: hidden;
+  font-size: 0.91rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardCopy span {
+  color: rgb(255 255 255 / 62%);
+  font-size: 0.78rem;
+}
+
+.check {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #2b1740;
+  background: #f4cf83;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+@media (max-width: 1180px) {
+  .panel {
+    padding: 34px;
+  }
+
+  .content h2 {
+    font-size: clamp(2.35rem, 4.5vw, 3.7rem);
+  }
+}
+
+@media (max-width: 920px) {
+  .panel {
+    display: none;
+  }
+}

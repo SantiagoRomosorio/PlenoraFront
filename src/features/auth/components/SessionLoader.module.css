@@ -1,0 +1,45 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-page);
+}
+
+.page p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  color: var(--color-brand);
+}
+
+.pulse {
+  width: 54px;
+  height: 3px;
+  overflow: hidden;
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.pulse::after {
+  content: '';
+  width: 24px;
+  height: 100%;
+  display: block;
+  background: var(--color-brand);
+  border-radius: inherit;
+  animation: loading 900ms ease-in-out infinite alternate;
+}
+
+@keyframes loading {
+  to {
+    transform: translateX(30px);
+  }
+}

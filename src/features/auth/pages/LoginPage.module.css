@@ -1,0 +1,115 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(400px, 0.82fr) minmax(520px, 1.18fr);
+  background: var(--color-page);
+}
+
+.loginPanel {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 96px clamp(32px, 8vw, 130px) 64px;
+  background:
+    radial-gradient(circle at 95% 5%, rgb(123 84 153 / 9%), transparent 24%),
+    var(--color-page);
+}
+
+.preferences {
+  position: absolute;
+  z-index: 2;
+  top: 28px;
+  right: clamp(24px, 4vw, 56px);
+}
+
+.formContainer {
+  width: min(100%, 430px);
+  position: relative;
+  z-index: 1;
+  animation: enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mobileBrand {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+  color: var(--color-text);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.mobileBrand svg {
+  width: 40px;
+  height: 40px;
+  color: var(--color-brand);
+}
+
+.cornerDetail {
+  width: 190px;
+  height: 190px;
+  position: absolute;
+  right: -95px;
+  bottom: -95px;
+  border: 1px solid color-mix(in srgb, var(--color-brand) 15%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px color-mix(in srgb, var(--color-brand) 3%, transparent),
+    0 0 0 58px color-mix(in srgb, var(--color-brand) 2%, transparent);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .page {
+    grid-template-columns: minmax(370px, 0.9fr) minmax(500px, 1.1fr);
+  }
+
+  .loginPanel {
+    padding-inline: clamp(42px, 7vw, 80px);
+  }
+}
+
+@media (max-width: 920px) {
+  .page {
+    display: block;
+  }
+
+  .loginPanel {
+    padding: 108px 32px 56px;
+  }
+
+  .mobileBrand {
+    display: flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .loginPanel {
+    align-items: flex-start;
+    padding: 92px 22px 36px;
+  }
+
+  .preferences {
+    top: 20px;
+    right: 18px;
+  }
+
+  .mobileBrand {
+    margin-bottom: var(--space-8);
+  }
+
+  .cornerDetail {
+    display: none;
+  }
+}
