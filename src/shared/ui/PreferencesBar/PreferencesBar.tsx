@@ -1,19 +1,22 @@
 import type { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { changeLanguage } from '@/app/i18n/i18n'
-import type { SupportedLanguage } from '@/app/i18n/resources'
+import {
+  defaultLanguage,
+  isSupportedLanguage,
+  languageOptions,
+} from '@/app/i18n/languages'
 import { useTheme } from '@/app/theme/use-theme'
 import { GlobeIcon, MoonIcon, SunIcon } from '@/shared/ui/icons'
 import styles from './PreferencesBar.module.css'
 
-function isSupportedLanguage(value: string): value is SupportedLanguage {
-  return value === 'es' || value === 'en'
-}
-
 export function PreferencesBar() {
   const { i18n, t } = useTranslation()
   const { theme, toggleTheme } = useTheme()
-  const language = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'es'
+  const resolvedLanguage = i18n.resolvedLanguage?.split('-')[0]
+  const language = isSupportedLanguage(resolvedLanguage)
+    ? resolvedLanguage
+    : defaultLanguage
   const themeLabel =
     theme === 'light'
       ? t('preferences.switchToDark')
@@ -38,8 +41,11 @@ export function PreferencesBar() {
           onChange={handleLanguageChange}
           aria-label={t('common.language')}
         >
-          <option value="es">ES</option>
-          <option value="en">EN</option>
+          {languageOptions.map((option) => (
+            <option key={option.code} value={option.code}>
+              {option.shortLabel}
+            </option>
+          ))}
         </select>
       </label>
 

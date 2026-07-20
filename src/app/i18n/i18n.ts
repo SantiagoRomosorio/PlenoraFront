@@ -1,13 +1,14 @@
 import { createInstance } from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import {
+  defaultLanguage,
+  isSupportedLanguage,
+  supportedLanguages,
+} from './languages'
+import type { SupportedLanguage } from './languages'
 import { resources } from './resources'
-import type { SupportedLanguage } from './resources'
 
 const LANGUAGE_STORAGE_KEY = 'ecommerce.preferences.language'
-
-function isSupportedLanguage(value: string | null): value is SupportedLanguage {
-  return value === 'es' || value === 'en'
-}
 
 function resolveInitialLanguage(): SupportedLanguage {
   const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)
@@ -16,7 +17,11 @@ function resolveInitialLanguage(): SupportedLanguage {
     return storedLanguage
   }
 
-  return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es'
+  const browserLanguage = navigator.language.toLowerCase().split('-')[0]
+
+  return isSupportedLanguage(browserLanguage)
+    ? browserLanguage
+    : defaultLanguage
 }
 
 export const i18n = createInstance()
@@ -24,14 +29,14 @@ export const i18n = createInstance()
 await i18n.use(initReactI18next).init({
   resources,
   lng: resolveInitialLanguage(),
-  fallbackLng: 'es',
-  supportedLngs: ['es', 'en'],
+  fallbackLng: defaultLanguage,
+  supportedLngs: supportedLanguages,
   interpolation: {
     escapeValue: false,
   },
 })
 
-document.documentElement.lang = i18n.resolvedLanguage ?? 'es'
+document.documentElement.lang = i18n.resolvedLanguage ?? defaultLanguage
 
 export async function changeLanguage(language: SupportedLanguage) {
   localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
