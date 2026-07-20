@@ -1,6 +1,9 @@
-import type { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { CatalogSort } from '@/features/catalog/model/filter-products'
+import {
+  ChoiceMenu,
+  type ChoiceMenuOption,
+} from '@/shared/ui/ChoiceMenu/ChoiceMenu'
 import { SearchIcon } from '@/shared/ui/icons'
 import styles from './CatalogToolbar.module.css'
 
@@ -13,10 +16,6 @@ interface CatalogToolbarProps {
   onSortChange: (value: CatalogSort) => void
 }
 
-function isCatalogSort(value: string): value is CatalogSort {
-  return value === 'name' || value === 'priceAsc' || value === 'priceDesc'
-}
-
 export function CatalogToolbar({
   search,
   sort,
@@ -26,11 +25,15 @@ export function CatalogToolbar({
   onSortChange,
 }: CatalogToolbarProps) {
   const { t } = useTranslation()
+  const sortOptions: ChoiceMenuOption<CatalogSort>[] = [
+    { value: 'name', label: t('catalog.sortName') },
+  ]
 
-  const handleSortChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    if (isCatalogSort(event.target.value)) {
-      onSortChange(event.target.value)
-    }
+  if (priceSortingAvailable) {
+    sortOptions.push(
+      { value: 'priceAsc', label: t('catalog.sortPriceAsc') },
+      { value: 'priceDesc', label: t('catalog.sortPriceDesc') },
+    )
   }
 
   return (
@@ -50,18 +53,15 @@ export function CatalogToolbar({
         {t('catalog.results', { count: resultCount })}
       </div>
 
-      <label className={styles.sortField}>
-        <span>{t('catalog.sortLabel')}</span>
-        <select value={sort} onChange={handleSortChange}>
-          <option value="name">{t('catalog.sortName')}</option>
-          {priceSortingAvailable && (
-            <>
-              <option value="priceAsc">{t('catalog.sortPriceAsc')}</option>
-              <option value="priceDesc">{t('catalog.sortPriceDesc')}</option>
-            </>
-          )}
-        </select>
-      </label>
+      <div className={styles.sortField}>
+        <span className={styles.sortLabel}>{t('catalog.sortLabel')}</span>
+        <ChoiceMenu
+          ariaLabel={t('catalog.sortLabel')}
+          options={sortOptions}
+          value={sort}
+          onChange={onSortChange}
+        />
+      </div>
     </div>
   )
 }

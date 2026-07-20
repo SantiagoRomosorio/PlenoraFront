@@ -94,15 +94,19 @@ describe('CatalogPage', () => {
     expect(refetch).toHaveBeenCalledOnce()
   })
 
-  it('hides price sorting when active products use different currencies', () => {
+  it('hides price sorting when active products use different currencies', async () => {
+    const user = userEvent.setup()
     useProductsMock.mockReturnValue(
       queryState({ data: [createProduct('COP'), createProduct('USD')] }),
     )
 
     render(<CatalogPage />)
-    const sort = screen.getByRole('combobox', { name: 'Sort products' })
+    await user.click(
+      screen.getByRole('button', { name: 'Sort products: Name' }),
+    )
+    const sort = screen.getByRole('group', { name: 'Sort products' })
 
-    expect(within(sort).getAllByRole('option')).toHaveLength(1)
-    expect(within(sort).getByRole('option')).toHaveTextContent('Name')
+    expect(within(sort).getAllByRole('radio')).toHaveLength(1)
+    expect(within(sort).getByRole('radio')).toHaveAccessibleName('Name')
   })
 })
