@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCart } from '@/features/cart/model/use-cart'
 import { CatalogHeader } from '@/features/catalog/components/CatalogHeader'
 import { CatalogToolbar } from '@/features/catalog/components/CatalogToolbar'
 import { ProductCard } from '@/features/catalog/components/ProductCard'
@@ -20,6 +21,7 @@ const skeletonItems = Array.from({ length: 8 }, (_, index) => index)
 export function CatalogPage() {
   const { i18n, t } = useTranslation()
   const { signOut, user } = useAuth()
+  const cart = useCart()
   const productsQuery = useProducts()
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<CatalogSort>('name')
@@ -51,6 +53,25 @@ export function CatalogPage() {
   const forbidden =
     productsQuery.error instanceof ApiError &&
     productsQuery.error.status === 403
+
+  const cartQuantities = useMemo(
+    () =>
+      new Map(
+        (cart.cartQuery.data?.items ?? []).map((item) => [
+          item.productId,
+          item.quantity,
+        ]),
+      ),
+    [cart.cartQuery.data?.items],
+  )
+
+  const handleAddToCart = async (productId: string) => {
+    try {
+      await cart.addItem(productId)
+    } catch {
+      // La mutación conserva el error traducible en el estado del carrito.
+    }
+  }
 
   return (
     <div className={styles.page}>
@@ -147,7 +168,21 @@ export function CatalogPage() {
         {products.length > 0 && (
           <section className={styles.grid}>
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                adding={
+                  cart.pendingAction?.type === 'add' &&
+                  cart.pendingAction.productId === product.id
+                }
+                cartBusy={cart.isMutating}
+                cartError={
+                  cart.failedAction?.type === 'add' &&
+                  cart.failedAction.productId === product.id
+                }
+                cartQuantity={cartQuantities.get(product.id) ?? 0}
+                key={product.id}
+                product={product}
+                onAddToCart={handleAddToCart}
+              />
             ))}
           </section>
         )}

@@ -84,6 +84,14 @@ export const enTranslation = {
     inStock_other: '{{count}} available',
     outOfStock: 'Out of stock',
   },
+  cart: {
+    add: 'Add to cart',
+    adding: 'Adding…',
+    addAnother: 'Add another',
+    inCart_one: '{{count}} in your cart',
+    inCart_other: '{{count}} in your cart',
+    addError: 'We could not add this product.',
+  },
   session: {
     loading: 'Checking your session…',
     unavailableTitle: 'We could not verify your session',

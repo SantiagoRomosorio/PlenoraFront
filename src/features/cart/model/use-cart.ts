@@ -147,12 +147,21 @@ export function useCart() {
         ? { type: 'remove', productId: removeMutation.variables }
         : null
 
+  const failedAction: PendingCartAction | null = addMutation.isError
+    ? { type: 'add', productId: addMutation.variables.productId }
+    : updateMutation.isError
+      ? { type: 'update', productId: updateMutation.variables.productId }
+      : removeMutation.isError
+        ? { type: 'remove', productId: removeMutation.variables }
+        : null
+
   return {
     actionError:
       addMutation.error ?? updateMutation.error ?? removeMutation.error,
     addItem,
     cartQuery,
     clearActionError,
+    failedAction,
     isMutating: pendingAction !== null,
     pendingAction,
     removeItem,

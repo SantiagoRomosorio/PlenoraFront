@@ -83,6 +83,14 @@ export const esTranslation = {
     inStock_other: '{{count}} disponibles',
     outOfStock: 'Agotado',
   },
+  cart: {
+    add: 'Agregar al carrito',
+    adding: 'Agregando…',
+    addAnother: 'Agregar otro',
+    inCart_one: '{{count}} en tu carrito',
+    inCart_other: '{{count}} en tu carrito',
+    addError: 'No pudimos agregar este producto.',
+  },
   session: {
     loading: 'Comprobando tu sesión…',
     unavailableTitle: 'No pudimos comprobar tu sesión',

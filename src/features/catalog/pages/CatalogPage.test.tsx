@@ -6,8 +6,9 @@ import type { Product } from '@/features/catalog/model/catalog-types'
 import { ApiError } from '@/shared/api/api-error'
 import { CatalogPage } from './CatalogPage'
 
-const { useAuthMock, useProductsMock } = vi.hoisted(() => ({
+const { useAuthMock, useCartMock, useProductsMock } = vi.hoisted(() => ({
   useAuthMock: vi.fn(),
+  useCartMock: vi.fn(),
   useProductsMock: vi.fn(),
 }))
 
@@ -17,6 +18,10 @@ vi.mock('@/features/auth/model/use-auth', () => ({
 
 vi.mock('@/features/catalog/model/use-products', () => ({
   useProducts: useProductsMock,
+}))
+
+vi.mock('@/features/cart/model/use-cart', () => ({
+  useCart: useCartMock,
 }))
 
 function createProduct(
@@ -54,12 +59,35 @@ function queryState(overrides: Record<string, unknown> = {}) {
   }
 }
 
+function cartState(overrides: Record<string, unknown> = {}) {
+  return {
+    actionError: null,
+    addItem: vi.fn().mockResolvedValue(undefined),
+    cartQuery: queryState({
+      data: {
+        id: '9a588037-1737-4470-98e5-e601ba033421',
+        userId: '1de8e74f-aec6-4b64-b06f-76041ea571bd',
+        items: [],
+        total: 0,
+      },
+    }),
+    clearActionError: vi.fn(),
+    failedAction: null,
+    isMutating: false,
+    pendingAction: null,
+    removeItem: vi.fn().mockResolvedValue(undefined),
+    updateQuantity: vi.fn().mockResolvedValue(undefined),
+    ...overrides,
+  }
+}
+
 beforeEach(async () => {
   await i18n.changeLanguage('en')
   useAuthMock.mockReturnValue({
     signOut: vi.fn(),
     user: { fullName: 'Test Buyer' },
   })
+  useCartMock.mockReturnValue(cartState())
 })
 
 afterEach(() => {
@@ -159,5 +187,18 @@ describe('CatalogPage', () => {
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent),
     ).toEqual(['Premium product', 'Standard product', 'Basic product'])
+  })
+
+  it('adds a catalog product through the cart state', async () => {
+    const user = userEvent.setup()
+    const addItem = vi.fn().mockResolvedValue(undefined)
+    const product = createProduct('COP')
+    useCartMock.mockReturnValue(cartState({ addItem }))
+    useProductsMock.mockReturnValue(queryState({ data: [product] }))
+
+    render(<CatalogPage />)
+    await user.click(screen.getByRole('button', { name: 'Add to cart' }))
+
+    expect(addItem).toHaveBeenCalledWith(product.id)
   })
 })
