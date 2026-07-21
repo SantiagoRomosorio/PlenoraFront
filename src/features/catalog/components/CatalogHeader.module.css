@@ -62,6 +62,11 @@
   font-weight: 800;
 }
 
+:global(:root[data-theme='dark']) .avatar {
+  color: var(--color-accent-light);
+  border-color: var(--color-border-strong);
+}
+
 .account button {
   min-height: 40px;
   padding-inline: var(--space-4);
