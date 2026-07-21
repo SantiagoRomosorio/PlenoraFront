@@ -13,6 +13,11 @@
   isolation: isolate;
 }
 
+.panel ::selection {
+  color: var(--color-brand);
+  background: var(--color-accent-light);
+}
+
 .glowOne,
 .glowTwo {
   position: absolute;
