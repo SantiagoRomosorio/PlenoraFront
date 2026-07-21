@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CartDrawer } from '@/features/cart/components/CartDrawer'
+import { CartTrigger } from '@/features/cart/components/CartTrigger'
 import { useCart } from '@/features/cart/model/use-cart'
 import { CatalogHeader } from '@/features/catalog/components/CatalogHeader'
 import { CatalogToolbar } from '@/features/catalog/components/CatalogToolbar'
@@ -23,6 +25,9 @@ export function CatalogPage() {
   const { signOut, user } = useAuth()
   const cart = useCart()
   const productsQuery = useProducts()
+  const cartDrawerId = useId()
+  const cartTriggerRef = useRef<HTMLButtonElement>(null)
+  const [cartOpen, setCartOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<CatalogSort>('name')
   const priceSortingAvailable = useMemo(
@@ -64,6 +69,14 @@ export function CatalogPage() {
       ),
     [cart.cartQuery.data?.items],
   )
+  const cartItemCount = useMemo(
+    () =>
+      (cart.cartQuery.data?.items ?? []).reduce(
+        (total, item) => total + item.quantity,
+        0,
+      ),
+    [cart.cartQuery.data?.items],
+  )
 
   const handleAddToCart = async (productId: string) => {
     try {
@@ -73,9 +86,63 @@ export function CatalogPage() {
     }
   }
 
+  const handleUpdateCartItem = async (
+    productId: string,
+    quantity: number,
+  ) => {
+    try {
+      await cart.updateQuantity(productId, quantity)
+    } catch {
+      // El panel muestra el error conservado por la mutación.
+    }
+  }
+
+  const handleRemoveCartItem = async (productId: string) => {
+    try {
+      await cart.removeItem(productId)
+    } catch {
+      // El panel muestra el error conservado por la mutación.
+    }
+  }
+
+  const handleCloseCart = () => {
+    setCartOpen(false)
+    cart.clearActionError()
+    requestAnimationFrame(() => cartTriggerRef.current?.focus())
+  }
+
   return (
     <div className={styles.page}>
-      <CatalogHeader userName={userName} onSignOut={signOut} />
+      <CatalogHeader
+        actions={
+          <CartTrigger
+            controls={cartDrawerId}
+            count={cartItemCount}
+            open={cartOpen}
+            ref={cartTriggerRef}
+            onClick={() => setCartOpen(true)}
+          />
+        }
+        userName={userName}
+        onSignOut={signOut}
+      />
+
+      <CartDrawer
+        actionError={cart.actionError}
+        cart={cart.cartQuery.data}
+        failedAction={cart.failedAction}
+        id={cartDrawerId}
+        isError={cart.cartQuery.isError}
+        isFetching={cart.cartQuery.isFetching}
+        isLoading={cart.cartQuery.isPending}
+        isMutating={cart.isMutating}
+        open={cartOpen}
+        pendingAction={cart.pendingAction}
+        onClose={handleCloseCart}
+        onRemove={handleRemoveCartItem}
+        onRetry={() => cart.cartQuery.refetch()}
+        onUpdate={handleUpdateCartItem}
+      />
 
       <main className={styles.main}>
         <section className={styles.hero}>

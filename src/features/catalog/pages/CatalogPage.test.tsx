@@ -201,4 +201,52 @@ describe('CatalogPage', () => {
 
     expect(addItem).toHaveBeenCalledWith(product.id)
   })
+
+  it('opens the server cart and connects its item actions', async () => {
+    const user = userEvent.setup()
+    const removeItem = vi.fn().mockResolvedValue(undefined)
+    const updateQuantity = vi.fn().mockResolvedValue(undefined)
+    useCartMock.mockReturnValue(
+      cartState({
+        cartQuery: queryState({
+          data: {
+            id: 'cart-id',
+            userId: 'user-id',
+            items: [
+              {
+                id: 'item-id',
+                productId: 'product-id',
+                sku: 'PLENORA-BAG-01',
+                productName: 'Nomad backpack',
+                unitPrice: 12.5,
+                currency: 'USD',
+                quantity: 2,
+                lineTotal: 25,
+              },
+            ],
+            total: 25,
+          },
+        }),
+        removeItem,
+        updateQuantity,
+      }),
+    )
+    useProductsMock.mockReturnValue(queryState({ data: [] }))
+
+    render(<CatalogPage />)
+    await user.click(
+      screen.getByRole('button', { name: 'Open cart, 2 units' }),
+    )
+
+    expect(screen.getByRole('heading', { name: 'Your cart' })).toBeVisible()
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Increase Nomad backpack quantity',
+      }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Remove' }))
+
+    expect(updateQuantity).toHaveBeenCalledWith('product-id', 3)
+    expect(removeItem).toHaveBeenCalledWith('product-id')
+  })
 })

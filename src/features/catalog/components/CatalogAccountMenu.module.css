@@ -200,3 +200,15 @@
     max-width: 92px;
   }
 }
+
+@media (max-width: 400px) {
+  .trigger {
+    width: 48px;
+    padding: 5px;
+  }
+
+  .greeting,
+  .chevron {
+    display: none;
+  }
+}
