@@ -33,68 +33,10 @@
   color: var(--color-brand);
 }
 
-.account {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.greeting {
-  max-width: 260px;
-  overflow: hidden;
-  color: var(--color-text-muted);
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  color: var(--color-brand);
-  background: var(--color-brand-soft);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  font-size: 0.76rem;
-  font-weight: 800;
-}
-
-:global(:root[data-theme='dark']) .avatar {
-  color: var(--color-accent-light);
-  border-color: var(--color-border-strong);
-}
-
-.account button {
-  min-height: 40px;
-  padding-inline: var(--space-4);
-}
-
-.logoutIcon {
-  width: 18px;
-  height: 18px;
-}
-
 @media (max-width: 640px) {
   .inner {
     width: min(100% - 28px, 1280px);
     min-height: 68px;
   }
 
-  .greeting,
-  .logoutText {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-
-  .account button {
-    width: 40px;
-    padding: 0;
-  }
 }

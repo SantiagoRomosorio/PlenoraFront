@@ -1,0 +1,202 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  max-width: min(360px, 48vw);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 5px 9px 5px 13px;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  background: var(--color-brand-soft);
+  border-color: var(--color-border);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.greeting {
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--color-brand);
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+:global(:root[data-theme='dark']) .avatar {
+  color: var(--color-accent-light);
+  border-color: var(--color-border-strong);
+}
+
+.chevron {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  margin: -3px 3px 0 0;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.trigger[aria-expanded='true'] .chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.panel {
+  width: min(238px, calc(100vw - 28px));
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 9px);
+  right: 0;
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  animation: reveal-account-menu 150ms ease-out;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 0;
+  left: 0;
+  height: 10px;
+}
+
+.panel::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: -6px;
+  right: 26px;
+  background: var(--color-surface-raised);
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  transform: rotate(45deg);
+}
+
+.action {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 11px;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-align: left;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.action:not(:disabled):hover {
+  color: var(--color-brand-hover);
+  background: var(--color-brand-soft);
+  border-color: var(--color-border);
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.action:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.actionIcon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.pending {
+  margin-left: auto;
+  padding: 3px 6px;
+  color: var(--color-text-muted);
+  background: var(--color-brand-soft);
+  border-radius: var(--radius-pill);
+  font-size: 0.62rem;
+  font-weight: 750;
+}
+
+.signOutAction .actionIcon {
+  color: var(--color-danger);
+}
+
+.signOutAction:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+@keyframes reveal-account-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .trigger {
+    max-width: 174px;
+    gap: var(--space-2);
+    padding-left: 10px;
+  }
+
+  .greeting {
+    max-width: 92px;
+  }
+}
