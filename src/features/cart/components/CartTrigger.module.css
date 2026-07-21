@@ -1,0 +1,85 @@
+.trigger {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 12px;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  color: var(--color-brand-hover);
+  background: var(--color-brand-soft);
+  border-color: var(--color-border-strong);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.trigger:active {
+  transform: translateY(1px);
+}
+
+.trigger svg {
+  width: 19px;
+  height: 19px;
+}
+
+.badge {
+  min-width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  color: var(--color-on-brand);
+  background: var(--color-brand);
+  border-radius: var(--radius-pill);
+  font-size: 0.66rem;
+  line-height: 1;
+}
+
+:global(:root[data-theme='dark']) .badge {
+  color: var(--color-brand);
+  background: var(--color-accent-light);
+}
+
+@media (max-width: 640px) {
+  .trigger {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .badge {
+    min-width: 18px;
+    height: 18px;
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    font-size: 0.6rem;
+  }
+}
